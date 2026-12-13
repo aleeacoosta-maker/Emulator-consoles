@@ -9,7 +9,8 @@ const FX = process.argv[2] || '/tmp/nexo-fx';
 
 (async () => {
   const games = await scanFolders([FX]);
-  const by = Object.fromEntries(games.map(g => [path.relative(FX, g.path), g]));
+  // las claves usan / también en Windows
+  const by = Object.fromEntries(games.map(g => [path.relative(FX, g.path).split(path.sep).join('/'), g]));
   const expect = {
     'ps2/Gran Aventura (Europe).iso': { system: 'ps2', title: 'Gran Aventura', serial: 'SLES-52345' },
     'ps1/Juego Uno (USA).cue': { system: 'ps1', title: 'Juego Uno', serial: 'SCUS-94426' },
