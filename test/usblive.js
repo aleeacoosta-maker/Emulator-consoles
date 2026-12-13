@@ -1,0 +1,23 @@
+const { app, BrowserWindow } = require('electron');
+const path = require('path'); const fs = require('fs');
+app.setPath('userData', process.env.NEXO_UD);
+require('../main.js');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const USB = '/tmp/usbmem', OUT_ = '/tmp/usbmem-fuera';
+app.whenReady().then(async () => {
+  await wait(1500);
+  const w = BrowserWindow.getAllWindows()[0];
+  const js = s => w.webContents.executeJavaScript(s);
+  await js(`nexo.rescan().then(s=>{S=s;render();})`); await wait(800);
+  console.log('conectada:', await js(`S.games.filter(g=>!g.offline).length+' disponibles'`));
+  fs.renameSync(USB, OUT_); await wait(4500);
+  console.log('quitada:', await js(`S.games.filter(g=>g.offline).length+' en gris, toast="'+document.querySelector('#toast').textContent+'"'`));
+  await js(`select(S.games[0].id)`); await wait(400);
+  fs.writeFileSync('/tmp/shots/usb-quitada.png', (await w.webContents.capturePage()).toPNG());
+  console.log('jugar desconectado:', await js(`nexo.launch(S.games[0].id).then(r=>r.error)`));
+  fs.renameSync(OUT_, USB); await wait(4500);
+  console.log('reconectada:', await js(`S.games.filter(g=>!g.offline).length+' disponibles, toast="'+document.querySelector('#toast').textContent+'"'`));
+  await js(`document.querySelector('[data-view=folders]').click()`); await wait(300);
+  fs.writeFileSync('/tmp/shots/usb-carpetas.png', (await w.webContents.capturePage()).toPNG());
+  app.exit(0);
+});

@@ -1,0 +1,4 @@
+node_modules/
+dist/
+vendor/emuladores/
+.DS_Store

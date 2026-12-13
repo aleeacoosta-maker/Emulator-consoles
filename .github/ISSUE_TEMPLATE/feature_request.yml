@@ -1,0 +1,16 @@
+name: ✨ Idea o mejora
+description: Propón una función nueva, una consola o un cambio en la interfaz.
+labels: [mejora]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué te gustaría?
+      description: Describe la idea y para qué te serviría.
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: ¿Cómo lo haces ahora?
+      description: Opcional. Si hoy lo resuelves de otra forma, cuéntalo.

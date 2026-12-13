@@ -1,0 +1,20 @@
+const { app, BrowserWindow } = require('electron');
+const path = require('path'); const fs = require('fs');
+app.setPath('userData', process.env.NEXO_UD);
+require('../main.js');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+app.whenReady().then(async () => {
+  await wait(1500);
+  const w = BrowserWindow.getAllWindows()[0];
+  const js = s => w.webContents.executeJavaScript(s);
+  const out = process.env.NEXO_OUT;
+  console.log('scan+render:', await js(`(async()=>{const t=performance.now();const s=await nexo.rescan();S=s;render();await new Promise(r=>requestAnimationFrame(()=>setTimeout(r)));return (performance.now()-t).toFixed(0)+' ms, '+S.games.length+' juegos'})()`));
+  console.log('render:', await js(`(async()=>{const r=[];for(let i=0;i<5;i++){const t=performance.now();render();await new Promise(r=>requestAnimationFrame(()=>setTimeout(r)));r.push(performance.now()-t)}return r.map(x=>x.toFixed(0)).join(', ')+' ms'})()`));
+  console.log('búsqueda (tecla):', await js(`(async()=>{const s=document.querySelector('#search');const r=[];for(const q of ['j','ju','jue','juego','juego p','juego ps2']){s.value=q;const t=performance.now();s.dispatchEvent(new Event('input'));await new Promise(r=>requestAnimationFrame(()=>setTimeout(r)));r.push(performance.now()-t)}s.value='';s.dispatchEvent(new Event('input'));return r.map(x=>x.toFixed(0)).join(', ')+' ms'})()`));
+  console.log('abrir ficha:', await js(`(async()=>{const t=performance.now();document.querySelectorAll('.card')[5].click();await new Promise(r=>requestAnimationFrame(()=>setTimeout(r)));return (performance.now()-t).toFixed(0)+' ms'})()`));
+  console.log('scroll:', await js(`(async()=>{const c=document.querySelector('#content');let frames=0,long=0,last=performance.now();const t0=last;while(performance.now()-t0<2000){c.scrollTop+=120;await new Promise(r=>requestAnimationFrame(r));const n=performance.now();if(n-last>34)long++;last=n;frames++}return frames+' frames en 2 s, '+long+' tirones'})()`));
+  console.log('memoria:', await js(`(performance.memory.usedJSHeapSize/1048576).toFixed(0)+' MB'`), '| nodos DOM:', await js(`document.getElementsByTagName('*').length`));
+  await js(`document.querySelector('#content').scrollTop=0; selected=null; render()`); await wait(400);
+  fs.writeFileSync(path.join(out, 'perf.png'), (await w.webContents.capturePage()).toPNG());
+  app.exit(0);
+});

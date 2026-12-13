@@ -1,0 +1,55 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Dependencias (sin descargar Electron)
+        run: npm ci --ignore-scripts
+
+      - name: Sintaxis de todos los archivos
+        shell: bash
+        run: for f in main.js preload.js src/*.js renderer/*.js scripts/*.js test/*.js; do node --check "$f"; done
+
+      - name: Juegos de ejemplo
+        shell: bash
+        run: |
+          pip install pycdlib
+          python test/make_fixtures.py "$RUNNER_TEMP/nexo-fx"
+
+      - name: Detección de consolas
+        shell: bash
+        run: node test/detect.test.js "$RUNNER_TEMP/nexo-fx"
+
+      - name: Memoria USB
+        shell: bash
+        run: node test/usb.test.js "$RUNNER_TEMP/nexo-fx"
+
+      - name: Instalación y comprobaciones
+        if: runner.os != 'Windows'
+        run: node test/installer.test.js

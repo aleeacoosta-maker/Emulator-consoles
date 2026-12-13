@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔐 Informar de una vulnerabilidad
+    url: https://github.com/aleeacoosta-maker/Emulator-consoles/security/advisories/new
+    about: De forma privada, no en una incidencia pública.
+  - name: 📖 Solución de problemas
+    url: https://github.com/aleeacoosta-maker/Emulator-consoles#-solución-de-problemas
+    about: Las dudas más habituales (avisos de macOS y Windows, elementos con !, BIOS…).

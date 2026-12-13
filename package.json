@@ -1,0 +1,98 @@
+{
+  "name": "nexo",
+  "productName": "Nexo",
+  "version": "0.4.0",
+  "description": "Lanzador de juegos: organiza tu biblioteca y abre cada juego con su emulador.",
+  "main": "main.js",
+  "license": "MIT",
+  "homepage": "https://github.com/aleeacoosta-maker/Emulator-consoles#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aleeacoosta-maker/Emulator-consoles.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aleeacoosta-maker/Emulator-consoles/issues"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/detect.test.js && node test/usb.test.js && node test/installer.test.js",
+    "dist:win": "node scripts/bundle-emulators.js win-x64 && electron-builder --win portable nsis --x64",
+    "dist:mac": "node scripts/bundle-emulators.js mac-arm64 && node scripts/bundle-emulators.js mac-x64 && electron-builder --mac dmg --arm64 && electron-builder --mac dmg --x64",
+    "dist:linux": "electron-builder --linux AppImage",
+    "postinstall": "node node_modules/electron/install.js",
+    "bundle": "node scripts/bundle-emulators.js"
+  },
+  "build": {
+    "appId": "app.nexo.launcher",
+    "productName": "Nexo",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**",
+      "renderer/**"
+    ],
+    "win": {
+      "artifactName": "Nexo-${version}-${arch}.${ext}",
+      "icon": "build/icon.png",
+      "extraResources": [
+        {
+          "from": "vendor/7zip/win",
+          "to": "7zip"
+        },
+        {
+          "from": "vendor/7zip/License.txt",
+          "to": "7zip/License.txt"
+        },
+        {
+          "from": "vendor/emuladores/win-${arch}",
+          "to": "emuladores"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "category": "public.app-category.games",
+      "icon": "build/icon.png",
+      "identity": "-",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "hardenedRuntime": false,
+      "extraResources": [
+        {
+          "from": "vendor/7zip/mac",
+          "to": "7zip"
+        },
+        {
+          "from": "vendor/7zip/License.txt",
+          "to": "7zip/License.txt"
+        },
+        {
+          "from": "vendor/emuladores/mac-${arch}",
+          "to": "emuladores"
+        }
+      ],
+      "artifactName": "Nexo-${version}-Mac-${arch}.${ext}"
+    },
+    "linux": {
+      "category": "Game",
+      "icon": "build/icon.png"
+    },
+    "directories": {
+      "buildResources": "build"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

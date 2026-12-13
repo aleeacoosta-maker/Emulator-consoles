@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' cover: data:; style-src 'self'; script-src 'self'">
+  <title>Nexo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">◆</span> Nexo</div>
+    <nav id="nav"></nav>
+    <div class="sidebar-foot">
+      <button class="navbtn setup-pill hidden" id="setup-pill"><span class="spin"></span> <span id="setup-pill-text">Preparando…</span></button>
+      <button class="navbtn" data-view="emulators"><span class="ico">⚙</span> Emuladores <span id="emu-warn" class="dot hidden"></span></button>
+      <button class="navbtn" data-view="folders"><span class="ico">▤</span> Carpetas</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar" id="topbar">
+      <h1 id="view-title">Biblioteca</h1>
+      <div class="tools" id="library-tools">
+        <input id="search" type="search" placeholder="Buscar juego…" autocomplete="off">
+        <select id="sort">
+          <option value="title">A–Z</option>
+          <option value="recent">Jugados recientemente</option>
+          <option value="added">Añadidos recientemente</option>
+          <option value="time">Más horas</option>
+        </select>
+        <button id="btn-add" class="btn">+ Añadir</button>
+      </div>
+    </header>
+    <div id="scanbar" class="scanbar hidden"></div>
+    <section id="content"></section>
+  </main>
+
+  <aside id="detail" class="detail hidden"></aside>
+  <div id="menu" class="menu hidden">
+    <button data-act="file">Archivo de juego (ISO, ROM…), también desde una memoria USB</button>
+    <button data-act="gamefolder">Carpeta de juego de PS3 / PS4</button>
+    <button data-act="folder">Carpeta o memoria USB con muchos juegos</button>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <div id="setup" class="setup hidden" role="dialog" aria-modal="true" aria-labelledby="setup-title"><div class="setup-card" id="setup-card"></div></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
