@@ -234,7 +234,7 @@ function buildLaunch(game, config) {
   }
   let template = emu.args || emuDef.args;
   if (!template.includes('{rom}')) template += ' {rom}';
-  const args = splitArgs(template).map(a => a.replace('{rom}', game.launchPath).replace('{core}', core || ''));
+  const args = splitArgs(template).map(a => a.replace('{core}', () => core || '').replace('{rom}', () => game.launchPath));
   return { exe: emu.path, args, cwd: path.dirname(emu.path), emu: use.emu, alt: use.alt, ...processCommand(emu.path, args) };
 }
 
