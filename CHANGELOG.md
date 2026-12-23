@@ -2,6 +2,11 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Corregido
+- Los juegos con `$` en el nombre (por ejemplo `Ca$$h.iso`) ya se abren: antes Nexo le pasaba al emulador una ruta cambiada.
+
 ## [0.4.0] — 2026-12-11
 
 ### Añadido

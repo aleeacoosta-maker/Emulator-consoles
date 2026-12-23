@@ -92,6 +92,9 @@ const FX = process.argv[2] || '/tmp/nexo-fx';
   assert.ok(md.error && md.error.includes('núcleo'), 'debe avisar de que falta el núcleo');
   const gc = buildLaunch(by['nin/cubo.iso'], store.data);
   assert.ok(gc.error && gc.error.includes('Dolphin'));
+  // Un nombre con $ o con {core} llega al emulador tal cual
+  const raro = path.join(tmp, "Cash $$ & $& {core}.iso"); fs.writeFileSync(raro, '');
+  assert.strictEqual(buildLaunch({ ...by['ps2/Gran Aventura (Europe).iso'], launchPath: raro }, { ...store.data, emuChoice: { ps2: 'main' } }).args.at(-1), raro);
   console.log('✓ preparación del lanzamiento');
 
   // PS1/PS2 sin BIOS: se abren con RetroArch (PCSX ReARMed / Play!); con BIOS, con DuckStation / PCSX2
